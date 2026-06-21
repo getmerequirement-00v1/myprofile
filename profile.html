@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Hashim Shaikh | Security Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a1628;
+            --secondary: #0f2440;
+            --accent: #00d4aa;
+            --accent-glow: rgba(0, 212, 170, 0.15);
+            --accent-dim: rgba(0, 212, 170, 0.08);
+            --text-primary: #e8eef4;
+            --text-secondary: #8b9bb4;
+            --text-muted: #4a6078;
+            --border: rgba(0, 212, 170, 0.1);
+            --card-bg: rgba(15, 36, 64, 0.6);
+            --gradient-1: #00d4aa;
+            --gradient-2: #00a8e8;
+            --gradient-3: #7c3aed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 212, 170, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 168, 232, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.02) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-2%, 2%) rotate(1deg); }
+            66% { transform: translate(2%, -1%) rotate(-1deg); }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 22, 40, 0.7);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 4rem;
+            background: rgba(10, 22, 40, 0.95);
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--accent-dim);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            50% { box-shadow: 0 0 20px 5px var(--accent-glow); }
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: dotBlink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 50%, var(--gradient-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            min-height: 2.5rem;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--accent);
+            margin-left: 4px;
+            animation: cursorBlink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--gradient-2));
+            color: var(--primary);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* ===== SUMMARY SECTION ===== */
+        .summary-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--gradient-2), var(--gradient-3));
+        }
+
+        .summary-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        .summary-text .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .summary-text .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--accent-glow);
+            z-index: -1;
+            border-radius: 2px;
+        }
+
+        /* ===== COMPETENCY GRID ===== */
+        .competency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .competency-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default;
+        }
+
+        .competency-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--gradient-2));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .competency-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 212, 170, 0.1);
+        }
+
+        .competency-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .competency-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .competency-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .competency-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== EXPERIENCE TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--gradient-2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            transform: translateX(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-company {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .timeline-role {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .timeline-meta {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .timeline-location {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .timeline-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* ===== CERTIFICATIONS ===== */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(180deg, transparent, var(--accent-dim));
+            transition: height 0.4s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+        }
+
+        .cert-card:hover::after {
+            height: 100%;
+        }
+
+        .cert-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: var(--accent-dim);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .cert-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-org {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== HONORS ===== */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .honor-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .honor-item:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+
+        .honor-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .honor-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .edu-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.08);
+        }
+
+        .edu-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--gradient-2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .edu-details h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: #ef4444;
+            display: inline-block;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .competency-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 1rem;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+            }
+
+            .timeline-meta {
+                text-align: left;
+            }
+
+            .edu-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">&lt;MHS /&gt;</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#competencies">Competencies</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certifications">Certs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge reveal-scale">
+                <span class="dot"></span>
+                <span>Available for Opportunities</span>
+            </div>
+            <h1 class="reveal">Mohammed Hashim Shaikh</h1>
+            <div class="hero-subtitle reveal stagger-1">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+            </div>
+            <div class="hero-contact reveal stagger-2">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    transform2secure@gmail.com
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Cyberjaya, Selangor, Malaysia
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    +60-1127764923
+                </div>
+            </div>
+            <div class="hero-cta reveal stagger-3">
+                <a href="#experience" class="btn btn-primary">
+                    View Experience
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/hashim-shaikh-oscp-pentester" target="_blank" class="btn btn-secondary">
+                    LinkedIn Profile
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+    </section>
+
+    <!-- About / Summary Section -->
+    <section id="about">
+        <div class="section-header reveal">
+            <div class="section-label">01. About</div>
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="section-desc">A decade of securing the cloud, one architecture at a time.</p>
+        </div>
+        <div class="summary-card reveal">
+            <p class="summary-text">
+                Seasoned cybersecurity professional with <span class="highlight">12 years of experience</span>, including <span class="highlight">4+ years in cloud security architecture</span>, enterprise security architecture, and DevSecOps across AWS and multi-cloud environments. Expert in designing and maintaining <span class="highlight">cloud security reference architectures</span>, secure landing zones, network segmentation, identity and access management (IAM), and data protection strategies for hybrid on-premise and cloud landscapes.
+                <br><br>
+                Proven track record in defining <span class="highlight">cloud security standards, guardrails, and policies</span> aligned with NIST, CIS, and ISO 27001; leading CSPM/CWPP/CNAPP strategy with continuous compliance monitoring; and architecting <span class="highlight">zero-trust IAM solutions</span> using Entra ID, conditional access, PIM/PAM, OAuth 2.0, SAML, and OpenID Connect.
+                <br><br>
+                Deep expertise in integrating security controls into <span class="highlight">CI/CD pipelines</span> (SAST, DAST, SCA, secret scanning, IaC scanning), hardening container and serverless workloads (Kubernetes, Docker), and operationalizing cloud security monitoring, detection, and response through <span class="highlight">SIEM/SOAR integration</span>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section id="competencies">
+        <div class="section-header reveal">
+            <div class="section-label">02. Expertise</div>
+            <h2 class="section-title">Core Competencies</h2>
+            <p class="section-desc">Aligned with enterprise cloud security demands.</p>
+        </div>
+        <div class="competency-grid">
+            <div class="competency-card reveal stagger-1">
+                <div class="competency-number">01</div>
+                <div class="competency-title">Cloud Security Architecture & Strategy</div>
+                <div class="competency-desc">Design and maintain cloud security reference architectures for AWS and hybrid environments. Define security standards, guardrails, and policies aligned with NIST CSF, CIS Benchmarks, ISO 27001, and CSA Cloud Controls Matrix.</div>
+            </div>
+            <div class="competency-card reveal stagger-2">
+                <div class="competency-number">02</div>
+                <div class="competency-title">Secure Landing Zones & Network Architecture</div>
+                <div class="competency-desc">Design and deploy secure cloud landing zones with network segmentation, micro-segmentation, WAF, DDoS protection (AWS Shield), private endpoints, service endpoints, and hybrid connectivity (ExpressRoute, Direct Connect, VPN).</div>
+            </div>
+            <div class="competency-card reveal stagger-3">
+                <div class="competency-number">03</div>
+                <div class="competency-title">Identity & Access Management (IAM)</div>
+                <div class="competency-desc">Architect IAM solutions for hybrid environments using Entra ID, conditional access, PIM/PAM, zero-trust architecture principles, OAuth 2.0, SAML, and OpenID Connect.</div>
+            </div>
+            <div class="competency-card reveal stagger-4">
+                <div class="competency-number">04</div>
+                <div class="competency-title">CSPM / CWPP / CNAPP</div>
+                <div class="competency-desc">Lead CSPM strategy using Microsoft Defender for Cloud, AWS Security Hub, Prisma Cloud, Lacework, WIZ, and Qualys. Drive continuous compliance monitoring, automated remediation, and vulnerability management for container images and VM hosts.</div>
+            </div>
+            <div class="competency-card reveal stagger-1">
+                <div class="competency-number">05</div>
+                <div class="competency-title">DevSecOps & IaC Security</div>
+                <div class="competency-desc">Integrate security controls (SAST, DAST, SCA, secret scanning, IaC scanning) into CI/CD pipelines using Terraform, CloudFormation, ARM, GitHub, GitLab, and Jenkins. Develop reusable pipeline templates and OWASP DSOMM-aligned roadmaps.</div>
+            </div>
+            <div class="competency-card reveal stagger-2">
+                <div class="competency-number">06</div>
+                <div class="competency-title">Container & Cloud-Native Security</div>
+                <div class="competency-desc">Harden Kubernetes and Docker workloads. Secure serverless architectures and APIs. Implement cloud-native security controls for containerized and serverless deployments.</div>
+            </div>
+            <div class="competency-card reveal stagger-3">
+                <div class="competency-number">07</div>
+                <div class="competency-title">Cloud Data Protection</div>
+                <div class="competency-desc">Implement encryption at rest and in transit, key management (AWS KMS), DLP policies, data classification enforcement, and secure data handling across multi-cloud environments.</div>
+            </div>
+            <div class="competency-card reveal stagger-4">
+                <div class="competency-number">08</div>
+                <div class="competency-title">Monitoring, Detection & Response</div>
+                <div class="competency-desc">Operationalize cloud security monitoring by integrating cloud logs and alerts into SIEM/SOAR platforms. Define detection and response capabilities for cloud-native threats.</div>
+            </div>
+            <div class="competency-card reveal stagger-1">
+                <div class="competency-number">09</div>
+                <div class="competency-title">Enterprise Application Security</div>
+                <div class="competency-desc">Provide security architecture guidance for SAP cloud migration, M365 tenant hardening, Purview, and Defender for Office 365. Secure cloud-native application development lifecycles.</div>
+            </div>
+            <div class="competency-card reveal stagger-2">
+                <div class="competency-number">10</div>
+                <div class="competency-title">AI-Driven Vulnerability Management</div>
+                <div class="competency-desc">Develop automated security review and vulnerability management pipelines. Utilize ASPM (Armorcode) for risk-based prioritization, false-positive removal, and vendor coordination for prompt remediation.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <div class="section-label">03. Career</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-desc">12 years of building secure digital infrastructure.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Maybank</div>
+                        <div class="timeline-role">Security Architect</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Oct 2024 – Present</div>
+                        <div class="timeline-location">Kuala Lumpur, Malaysia</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Designed and maintained the Group's cloud security reference architecture for AWS and hybrid environments, covering landing zones, network security, identity management, data protection, and workload security.</li>
+                    <li>Defined cloud security standards, guardrails, and policies aligned with NIST CSF, CIS Benchmarks, ISO 27001, and CSA Cloud Controls Matrix; ensured adoption across all cloud deployments.</li>
+                    <li>Architected IAM solutions for hybrid environments using Entra ID, conditional access, PIM/PAM, and zero-trust architecture principles.</li>
+                    <li>Led CSPM strategy using AWS Security Hub, Microsoft Defender for Cloud, and third-party CSPM platforms; drove continuous compliance monitoring and automated remediation.</li>
+                    <li>Designed secure network architectures including micro-segmentation, WAF, DDoS protection (AWS Shield), private endpoints, service endpoints, and hybrid connectivity (ExpressRoute, Direct Connect, VPN).</li>
+                    <li>Provided security architecture guidance for SAP cloud migration, M365 tenant hardening, and cloud-native application development (containers, serverless, API security).</li>
+                    <li>Developed an AI-driven security review and vulnerability management pipeline to strengthen security posture while enabling automation.</li>
+                    <li>Defined and operationalized cloud security monitoring, detection, and response capabilities, integrating cloud logs and alerts into the Group's SIEM/SOAR platform.</li>
+                    <li>Collaborated with Infrastructure/Network Operations on secure cloud landing zone deployment, Infrastructure as Code (Terraform, CloudFormation, ARM) security, and DevSecOps pipeline integration (SAST, DAST, SCA).</li>
+                    <li>Provided technical leadership on cloud data protection, including encryption at rest and in transit, key management (AWS KMS), DLP policies, and data classification enforcement.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Inspira Enterprise</div>
+                        <div class="timeline-role">Sr. Security Consultant</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Jan 2023 – Oct 2024</div>
+                        <div class="timeline-location">Mumbai, India</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Led vulnerability management, DevSecOps pipeline operations, and served as SME for Cloud Security (CWPP and CSPM) for Broadcom Inc.</li>
+                    <li>Analyzed DevSecOps pipeline reports using Lacework, Qualys, Prisma Cloud, WIZ, Google Artifactory Registry, Blackduck, Snyk, and Burpsuite.</li>
+                    <li>Managed CSPM operations: reviewed alert policies, analyzed alerts, and forwarded to asset owners/SOC via Jira tickets for investigation.</li>
+                    <li>Managed CWPP operations: analyzed vulnerabilities on container images and VM hosts, removed false positives, and escalated to business for remediation.</li>
+                    <li>Worked with business teams to fix CIS compliance audit findings for multi-cloud architecture (GCP and AWS).</li>
+                    <li>Implemented DevSecOps tools including Sonarqube through GitLab YAML and Jenkins plugins.</li>
+                    <li>Utilized ASPM (Armorcode) for vulnerability identification and solution recommendations; followed up with vendors for prompt resolution.</li>
+                    <li>Participated in cloud security product evaluations including Prisma Cloud and Lacework.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Aujas Cybersecurity</div>
+                        <div class="timeline-role">Sr. Security Engineer</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Sep 2022 – Dec 2022</div>
+                        <div class="timeline-location">Riyadh, Saudi Arabia</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Performed risk assessments based on NIST 800-30 for client environments.</li>
+                    <li>Served as DevSecOps consultant: reviewed scanner reports and provided appropriate changes and recommendations.</li>
+                    <li>Implemented AWS WAF for OWASP Top 10 protection and AWS Shield for DDoS mitigation.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">TÜV IT NORD GROUP</div>
+                        <div class="timeline-role">Common Criteria Evaluator</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>May 2019 – Apr 2022</div>
+                        <div class="timeline-location">Qatar</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Implemented ISO/IEC 17025 and ISO/IEC 27001 for product security testing laboratory.</li>
+                    <li>Performed internal audits and risk assessments (NIST 800-53) for the IT security lab.</li>
+                    <li>Conducted Common Criteria evaluations (ISO/IEC 15408) with threat modeling for products including Pass2key and biometric systems (EAL2).</li>
+                    <li>Performed vulnerability assessments and penetration testing of products.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Skarpsinne Infotech</div>
+                        <div class="timeline-role">Security Consultant</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>May 2017 – Dec 2018</div>
+                        <div class="timeline-location">Jeddah, Saudi Arabia</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Performed application and network penetration testing for enterprise clients.</li>
+                    <li>Collaborated with application developers and vendors to remediate vulnerabilities.</li>
+                    <li>Researched new business logic test cases and separated server-side from application-side vulnerabilities for targeted remediation.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">PwC India</div>
+                        <div class="timeline-role">Consultant</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Dec 2016 – Apr 2017</div>
+                        <div class="timeline-location">Mumbai, India</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Performed web application and network penetration testing for enterprise clients.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Aujas Networks</div>
+                        <div class="timeline-role">Consultant</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>May 2015 – Dec 2016</div>
+                        <div class="timeline-location">Mumbai, India</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Performed web application security testing (thin and thick clients) against OWASP standards.</li>
+                    <li>Conducted network penetration testing (internal/external) using Nessus, QualsGuard, nmap, and Kali.</li>
+                    <li>Performed wireless penetration testing (WPA2/EAP) and CCTV security assessments.</li>
+                    <li>Conducted threat assessments and firewall rule audits.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Paladion Networks</div>
+                        <div class="timeline-role">Security Engineer</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Jan 2014 – Apr 2015</div>
+                        <div class="timeline-location">Navi Mumbai, India</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Performed web application security testing (thin and thick clients) against OWASP standards.</li>
+                    <li>Conducted network penetration testing (internal/external) using Nessus, nmap, and Kali.</li>
+                    <li>Performed wireless penetration testing (WPA2/EAP) and configuration audits.</li>
+                    <li>Conducted firewall rule audits and mobile application security testing (Android).</li>
+                    <li>International exposure: performed web application and wireless penetration testing onsite for a bank in Africa; net banking application for a bank in Dubai; multiple web application pen tests for a national bank in Singapore.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-company">Wegilant Net Solutions</div>
+                        <div class="timeline-role">Cyber Security Analyst</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div>Sep 2013 – Jan 2014</div>
+                        <div class="timeline-location">IIT Bombay, India</div>
+                    </div>
+                </div>
+                <ul class="timeline-bullets">
+                    <li>Trained ethical hacking and conducted 20+ workshops at engineering colleges across India.</li>
+                    <li>Performed web application vulnerability assessments and basic PHP development.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="section-header reveal">
+            <div class="section-label">04. Education</div>
+            <h2 class="section-title">Academic Background</h2>
+        </div>
+        <div class="edu-card reveal">
+            <div class="edu-icon">🎓</div>
+            <div class="edu-details">
+                <h3>Bachelor of Engineering (B.E.) in Computer Science</h3>
+                <p>M.G.M's College of Engineering &nbsp;|&nbsp; September 2010 – May 2013</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <div class="section-header reveal">
+            <div class="section-label">05. Credentials</div>
+            <h2 class="section-title">Certifications</h2>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-card reveal stagger-1">
+                <div class="cert-icon">☁️</div>
+                <div class="cert-title">AWS Certified Security – Specialty</div>
+                <div class="cert-org">Amazon Web Services</div>
+            </div>
+            <div class="cert-card reveal stagger-2">
+                <div class="cert-icon">🔐</div>
+                <div class="cert-title">OSCP</div>
+                <div class="cert-org">Offensive Security</div>
+            </div>
+            <div class="cert-card reveal stagger-3">
+                <div class="cert-icon">🛡️</div>
+                <div class="cert-title">CEH</div>
+                <div class="cert-org">EC-Council</div>
+            </div>
+            <div class="cert-card reveal stagger-4">
+                <div class="cert-icon">📋</div>
+                <div class="cert-title">Common Criteria (ISO/IEC 15408)</div>
+                <div class="cert-org">TÜV IT NORD GROUP</div>
+            </div>
+            <div class="cert-card reveal stagger-1">
+                <div class="cert-icon">🔍</div>
+                <div class="cert-title">ACSE</div>
+                <div class="cert-org">Appin Certified Security Expert</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Honors -->
+    <section id="honors">
+        <div class="section-header reveal">
+            <div class="section-label">06. Recognition</div>
+            <h2 class="section-title">Honors & Awards</h2>
+        </div>
+        <div class="honors-grid">
+            <div class="honor-item reveal stagger-1">
+                <div class="honor-icon">🏆</div>
+                <div class="honor-text">Acknowledgement and Thanks from Cisco</div>
+            </div>
+            <div class="honor-item reveal stagger-2">
+                <div class="honor-icon">🌟</div>
+                <div class="honor-text">Thanks received from Moneystream.com</div>
+            </div>
+            <div class="honor-item reveal stagger-3">
+                <div class="honor-icon">🎖️</div>
+                <div class="honor-text">Listed in Hall of Fame (purevpn.com)</div>
+            </div>
+            <div class="honor-item reveal stagger-4">
+                <div class="honor-icon">💎</div>
+                <div class="honor-text">Kudos received from Techsixtyfour Ltd.</div>
+            </div>
+            <div class="honor-item reveal stagger-1">
+                <div class="honor-icon">🌍</div>
+                <div class="honor-text">Ranked as Top 600 Security Researcher globally</div>
+            </div>
+            <div class="honor-item reveal stagger-2">
+                <div class="honor-icon">🚩</div>
+                <div class="honor-text">Hack dat kiwi CTF – Rank #230</div>
+            </div>
+            <div class="honor-item reveal stagger-3">
+                <div class="honor-icon">👥</div>
+                <div class="honor-text">Owner of a CTF team (vulnhub.com)</div>
+            </div>
+            <div class="honor-item reveal stagger-4">
+                <div class="honor-icon">📄</div>
+                <div class="honor-text">Pentest of Citrix Server – Published</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact">
+        <div class="reveal">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Let's build something secure together.</p>
+            <p style="margin-bottom: 2rem;">
+                <a href="mailto:transform2secure@gmail.com" style="color: var(--accent); text-decoration: none;">transform2secure@gmail.com</a> &nbsp;|&nbsp;
+                <a href="https://linkedin.com/in/hashim-shaikh-oscp-pentester" target="_blank" style="color: var(--accent); text-decoration: none;">LinkedIn</a> &nbsp;|&nbsp;
+                <span style="color: var(--text-secondary);">+60-1127764923</span>
+            </p>
+            <p>Built with <span class="heart">❤</span> by Mohammed Hashim Shaikh</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">© 2026 — Security Architect | Cloud Security | DevSecOps</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== PAGE LOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        });
+
+        // ===== TYPING EFFECT =====
+        const typingText = document.getElementById('typing-text');
+        const phrases = [
+            'Security Architect',
+            'Cloud Security Expert',
+            'DevSecOps Leader',
+            'CSPM & CWPP Specialist',
+            'Zero-Trust IAM Architect'
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 2000;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 500;
+            }
+
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        setTimeout(typeEffect, 1000);
+
+        // ===== SCROLL REVEAL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== PARTICLES =====
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particle.style.width = (Math.random() * 3 + 1) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
